@@ -1,0 +1,6 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { item: CollectionEntry<'news'>; }
+const { id, data: n } = Astro.props.item;
+---
+<article class="card"><p class="eyebrow">{n.category}</p><time datetime={n.date.toISOString()}>{n.date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time><h3><a href={`/news/${id}/`}>{n.title}</a></h3><p>{n.summary}</p></article>

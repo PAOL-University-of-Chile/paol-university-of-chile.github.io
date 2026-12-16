@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SocialLinks from './SocialLinks.astro';
+interface Props { member: CollectionEntry<'people'>; }
+const { data: p } = Astro.props.member;
+---
+<article class="member-card">{p.photo ? <img src={p.photo} alt={`Portrait of ${p.name}`} width="480" height="480" loading="lazy" /> : <div class="portrait-placeholder">Portrait pending</div>}<h3>{p.name}</h3><p>{p.position}</p><p>{p.interests.join(' · ')}</p>{p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}<SocialLinks links={p.links} /></article>

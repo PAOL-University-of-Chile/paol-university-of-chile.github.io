@@ -1,0 +1,6 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'>; }
+const { data: p } = Astro.props.project;
+---
+<article class="card"><p class="eyebrow">{p.status}</p><h3>{p.title}</h3><p>{p.summary}</p>{p.funding.length > 0 && <p>Funding: {p.funding.join(', ')}</p>}{p.collaborators.length > 0 && <p>Collaborators: {p.collaborators.join(', ')}</p>}{p.url && <a href={p.url}>Project website ↗</a>}</article>

@@ -1,0 +1,5 @@
+---
+interface Props { links: { label: string; url: string }[]; }
+const { links } = Astro.props;
+---
+<ul class="social-links">{links.map(link => <li><a href={link.url}>{link.label} ↗</a></li>)}</ul>

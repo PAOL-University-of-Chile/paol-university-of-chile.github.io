@@ -1,0 +1,6 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { publication: CollectionEntry<'publications'>; }
+const { data: p } = Astro.props.publication;
+---
+<article class="publication"><h3>{p.title}</h3><p>{p.authors.join(', ')}</p><p><em>{p.venue}</em> · {p.year}</p><div class="social-links">{p.doi && <a href={`https://doi.org/${p.doi}`}>DOI ↗</a>}{p.pdf && <a href={p.pdf}>PDF ↗</a>}{p.code && <a href={p.code}>Code ↗</a>}</div></article>

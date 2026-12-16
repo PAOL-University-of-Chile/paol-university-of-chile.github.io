@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import MemberCard from '../components/MemberCard.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { roles } from '../utils/site';
+const people = (await getCollection('people', ({data})=>!data.draft && data.locale === 'en')).sort((a,b)=>a.data.order-b.data.order);
+---
+<BaseLayout title="People"><Hero eyebrow="Our community" title="People behind the research." description="The researchers and students who make up PAOL." /><div class="container page-content">{roles.map(role=><section class="people-section"><h2>{role}</h2>{people.some(p=>p.data.role===role) ? <div class="grid three">{people.filter(p=>p.data.role===role).map(member=><MemberCard member={member}/>)}</div> : <EmptyState label="Member profiles pending confirmation" />}</section>)}</div></BaseLayout>

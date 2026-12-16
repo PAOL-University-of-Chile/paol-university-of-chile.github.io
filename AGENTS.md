@@ -1,0 +1,13 @@
+# PAOL project conventions
+
+- Work only in this workspace. Never change other repositories or global Git/Node settings.
+- Never push, publish, or change GitHub settings without explicit user approval. The deployment workflow is manual deliberately.
+- Generate static HTML with Astro and strict TypeScript. No React, databases, paid hosting, or UI frameworks.
+- Use `src/content.config.ts` schemas and Markdown collections for people, publications, projects and news. Filter by `!draft` and the displayed locale everywhere, including dynamic routes.
+- Never invent people, publications, dates, identifiers, funding, affiliations or contact details. Record sources and approval in CONTENT_STATUS.md. Templates must remain drafts until verified.
+- Only use photos and university logos with documented permission. Do not represent the PAOL text wordmark as an official university logo.
+- Maintain the navy, white and neutral palette using CSS variables in src/styles/global.css. Prefer readable type, whitespace, thin borders and restrained layouts. Keep visible focus, semantic headings, skip link, keyboard navigation and responsive layouts.
+- Keep components reusable and pages separate from content. News bodies are rendered from Markdown; collection metadata drives cards. Keep English at root. Add future Spanish routes under /es/ with localized content and navigation.
+- Site is an organization root site: base `/`, canonical origin https://paol-university-of-chile.github.io.
+- Run `npm run check` and `npm run build` after meaningful changes. Check generated internal links and assets. Do not claim browser testing unless actually performed.
+- Local portable runtime lives in ignored `.tools/`; never commit it, node_modules, dist, secrets or .astro.

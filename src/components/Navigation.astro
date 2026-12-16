@@ -1,0 +1,6 @@
+---
+import { navigation } from '../utils/site';
+---
+<nav aria-label="Main navigation">
+  {navigation.map(([label, url]) => <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{label}</a>)}
+</nav>

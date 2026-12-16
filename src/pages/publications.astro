@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import PublicationCard from '../components/PublicationCard.astro';
+import EmptyState from '../components/EmptyState.astro';
+const publications = await getCollection('publications', ({data})=>!data.draft && data.locale === 'en');
+const years = [...new Set(publications.map(p=>p.data.year))].sort((a,b)=>b-a);
+---
+<BaseLayout title="Publications"><Hero eyebrow="Research output" title="Publications." description="Journal articles and conference contributions from the laboratory." /><div class="container page-content">{years.length ? years.map(year=><section><h2>{year}</h2>{publications.filter(p=>p.data.year===year).map(publication=><PublicationCard publication={publication}/>)}</section>) : <EmptyState label="Verified publication list forthcoming" />}</div></BaseLayout>

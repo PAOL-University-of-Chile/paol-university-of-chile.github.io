@@ -1,0 +1,9 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import NewsCard from '../../components/NewsCard.astro';
+import EmptyState from '../../components/EmptyState.astro';
+const news = (await getCollection('news', ({data})=>!data.draft && data.locale === 'en')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<BaseLayout title="News"><Hero eyebrow="From the laboratory" title="News & activities." description="Research updates, academic activities and news from our community." /><div class="container page-content">{news.length ? <div class="grid three">{news.map(item=><NewsCard item={item}/>)}</div> : <EmptyState label="Verified lab news forthcoming" />}</div></BaseLayout>

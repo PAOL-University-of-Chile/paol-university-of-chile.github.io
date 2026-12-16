@@ -1,0 +1,14 @@
+---
+import { site } from '../utils/site';
+interface Props { title: string; description?: string; }
+const { title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<title>{title === 'Home' ? site.name : `${title} · PAOL`}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={`${title} · PAOL`} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta name="theme-color" content="#102e50" />
