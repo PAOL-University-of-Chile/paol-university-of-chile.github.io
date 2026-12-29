@@ -71,7 +71,7 @@ git commit -m "Build initial PAOL website"
 git push -u origin main
 ```
 
-En GitHub, una persona autorizada selecciona Settings → Pages → Source: GitHub Actions. Después ejecuta manualmente “Build and deploy PAOL” en Actions. El workflow solo tiene `workflow_dispatch`: subir código por sí solo no publica. No usa configure-pages ni cambia settings automáticamente. Para futuras actualizaciones repetir validación, commit, push y ejecución manual con aprobación correspondiente.
+En GitHub, una persona autorizada selecciona Settings → Pages → Source: GitHub Actions. El sitio se despliega al cambiar `publish.json` en `main` (`online` o `offline`; ver `docs/CONTENT_GUIDE.md`) o al ejecutar manualmente “Build and deploy PAOL” en Actions. Subir otros cambios no publica. No usa configure-pages ni cambia settings automáticamente. Para futuras actualizaciones repetir validación, commit, push y ejecución manual con aprobación correspondiente.
 
 `site` apunta al dominio final y `base: '/'` porque es un sitio de organización, sin subdirectorio de repositorio. El workflow usa npm ci y el lockfile para reproducibilidad, valida tipos, genera dist y usa acciones oficiales de GitHub para artefactos y despliegue.
 

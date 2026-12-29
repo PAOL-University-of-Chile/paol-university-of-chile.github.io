@@ -1,6 +1,9 @@
 name: Build and deploy PAOL
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [publish.json]
 permissions:
   contents: read
 concurrency:
@@ -19,6 +22,7 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: node scripts/check-output.mjs
+      - run: node scripts/apply-status.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
