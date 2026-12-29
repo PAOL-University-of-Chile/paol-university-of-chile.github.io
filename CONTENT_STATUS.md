@@ -9,6 +9,8 @@
 
 ## Source access
 
+On 2026-12-29, the user asked to add the DIE news item about the AC3E Technical Day (published 2025-08-27): https://www.die.cl/estudiantes-del-die-destacan-en-la-jornada-tecnica-del-ac3e-con-la-presentacion-de-13-posters/. The entry uses the event date (2025-08-05) and lists only the two of 13 posters with PAOL members among the authors. Members were matched by name, DIE affiliation and co-authorship with Rozas. The article does not say who presented each poster, so the entry only states authorship. No images were imported, as no permission is recorded.
+
 On 2026-12-29, the user approved five news items and confirmed that the Sebastián Cáceres who won "Mejor Pitch" is the PAOL member. Sources: the four DIE articles and the UCLA announcement linked in each item. The UCLA page does not state a role or start date, so none is given. The user also asked to remove publications from Home, and suggested the node mark of the official logo as the favicon; `favicon.svg` is a simplified redraw of it (thicker lines, white on navy) for small sizes, and `favicon.ico` and `apple-touch-icon.png` are generated from it.
 
 On 2026-12-29, the user supplied Rozas's personal website URL for the People page and requested icons for profile links (Simple Icons, CC0).
