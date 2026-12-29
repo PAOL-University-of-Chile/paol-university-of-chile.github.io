@@ -4,6 +4,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import NewsCard from '../../components/NewsCard.astro';
 import EmptyState from '../../components/EmptyState.astro';
-const news = (await getCollection('news', ({data})=>!data.draft && data.locale === 'en')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+
+const news = (await getCollection('news', ({ data }) => !data.draft && data.locale === 'en')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<BaseLayout title="News"><Hero eyebrow="From the laboratory" title="News & activities." description="Research updates, academic activities and news from our community." /><div class="container page-content">{news.length ? <div class="grid three">{news.map(item=><NewsCard item={item}/>)}</div> : <EmptyState label="Verified lab news forthcoming" />}</div></BaseLayout>
+
+<BaseLayout title="News" description="News from the Predictive Analytics and Optimization Lab, Universidad de Chile.">
+  <div class="container page">
+    <Hero title="News" />
+    {news.length ? <ul class="news-list plain-list page-section">{news.map(item => <NewsCard item={item} />)}</ul> : <EmptyState label="Verified lab news forthcoming" />}
+  </div>
+</BaseLayout>

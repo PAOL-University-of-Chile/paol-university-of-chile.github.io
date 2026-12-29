@@ -9,6 +9,8 @@ interests: []
 education:
   - BSc in Electrical Engineering, University of Chile
 links:
+  - label: GitHub
+    url: https://github.com/MartinInvi
   - label: LinkedIn
     url: https://www.linkedin.com/in/martin-aburto/
 order: 5

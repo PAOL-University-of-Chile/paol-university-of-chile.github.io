@@ -1,10 +1,58 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PublicationCard from '../components/PublicationCard.astro';
-import EmptyState from '../components/EmptyState.astro';
-const publications = await getCollection('publications', ({data})=>!data.draft && data.locale === 'en');
-const years = [...new Set(publications.map(p=>p.data.year))].sort((a,b)=>b-a);
+import { getMemberNames, getPublications } from '../utils/publications';
+
+const types = [
+  ['journal', 'Journal articles'],
+  ['conference', 'Conference papers'],
+  ['preprint', 'Preprints'],
+  ['presentation', 'Conference presentations'],
+  ['thesis', 'Theses'],
+] as const;
+
+const publications = await getPublications();
+const members = await getMemberNames();
+
+const sections = types
+  .map(([type, title]) => {
+    const items = publications.filter(p => p.data.type === type);
+    const years = [...new Set(items.map(p => p.data.year))];
+    return { type, title, count: items.length, years: years.map(year => ({ year, items: items.filter(p => p.data.year === year) })) };
+  })
+  .filter(section => section.count > 0);
 ---
-<BaseLayout title="Publications"><Hero eyebrow="Research output" title="Publications." description="Journal articles and conference contributions from the laboratory." /><div class="container page-content">{years.length ? years.map(year=><section><h2>{year}</h2>{publications.filter(p=>p.data.year===year).map(publication=><PublicationCard publication={publication}/>)}</section>) : <EmptyState label="Verified publication list forthcoming" />}</div></BaseLayout>
+
+<BaseLayout title="Publications" description="Journal articles, conference papers and preprints by the Predictive Analytics and Optimization Lab, Universidad de Chile.">
+  <div class="container page">
+    <Hero title="Publications" />
+    <ul class="section-index">
+      {sections.map(s => <li><a href={`#${s.type}`}>{s.title}</a> ({s.count})</li>)}
+    </ul>
+    {sections.map(s => (
+      <section id={s.type} aria-labelledby={`${s.type}-title`}>
+        <h2 id={`${s.type}-title`}>{s.title}</h2>
+        {s.years.map(({ year, items }) => (
+          <div class="year-group">
+            <h3>{year}</h3>
+            <ul>{items.map(publication => <PublicationCard publication={publication} members={members} />)}</ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .section-index { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin-top: 16px; color: var(--muted); }
+  section { margin-top: 60px; scroll-margin-top: 24px; }
+  .year-group { display: grid; grid-template-columns: 88px minmax(0, 760px); margin-top: 26px; }
+  .year-group h3 { line-height: 1.4; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .year-group ul { list-style: none; }
+  @media (max-width: 700px) {
+    section { margin-top: 44px; }
+    .year-group { grid-template-columns: 1fr; gap: 12px; }
+    .year-group h3 { font-weight: 600; }
+  }
+</style>

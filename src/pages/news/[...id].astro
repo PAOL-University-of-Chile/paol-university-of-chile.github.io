@@ -2,8 +2,23 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
-export async function getStaticPaths() { return (await getCollection('news', ({data})=>!data.draft && data.locale === 'en')).map(item=>({params:{id:item.id},props:{item}})); }
+import NewsDate from '../../components/NewsDate.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('news', ({ data }) => !data.draft && data.locale === 'en')).map(item => ({ params: { id: item.id }, props: { item } }));
+}
 const { item } = Astro.props;
 const { Content } = await render(item);
 ---
-<BaseLayout title={item.data.title} description={item.data.summary}><Hero eyebrow={item.data.category} title={item.data.title} description={item.data.summary}/><article class="container prose page-content"><Content /><a href="/news/">← All news</a></article></BaseLayout>
+
+<BaseLayout title={item.data.title} description={item.data.summary}>
+  <article class="container page">
+    <div class="prose">
+      <Hero title={item.data.title} />
+      <p><NewsDate item={item} /></p>
+      <Content />
+      {item.data.image && <img src={item.data.image} alt={item.data.imageAlt ?? ''} width="617" height="378" />}
+      <p><a href="/news/">All news</a></p>
+    </div>
+  </article>
+</BaseLayout>

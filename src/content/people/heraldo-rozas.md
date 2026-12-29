@@ -11,6 +11,10 @@ education:
   - MSc in Electrical Engineering, University of Chile
   - BSc in Electrical Engineering, University of Chile
 links:
+  - label: Website
+    url: https://sites.google.com/view/heraldo-rozas/home
+  - label: GitHub
+    url: https://github.com/heraldorozas1
   - label: Google Scholar
     url: https://scholar.google.cl/citations?user=CBgfQEUAAAAJ&hl=en
   - label: LinkedIn

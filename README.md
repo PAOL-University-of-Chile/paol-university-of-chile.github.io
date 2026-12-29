@@ -31,11 +31,11 @@ Preview sirve `dist/` normalmente en http://localhost:4321/. La consola informa 
 
 - `src/content.config.ts`: loaders y esquemas Zod.
 - `src/content/{people,publications,projects,news}/`: un Markdown por entrada.
-- `src/components/`: Header, Navigation, Footer, Hero, tarjetas, enlaces, SEO, encabezados y estados vacíos.
+- `src/components/`: Header, Navigation, Footer, Hero, tarjetas, enlaces, SEO, líneas de investigación y estados vacíos.
 - `src/layouts/`: documento HTML común.
 - `src/pages/`: Home, People, Research, Publications, News, Contact y 404. Noticias con ruta dinámica estática.
 - `src/styles/global.css`: variables, estilos compartidos y responsive.
-- `src/utils/site.ts`: identidad, navegación y roles.
+- `src/utils/site.ts`: identidad, navegación, roles y líneas de investigación. `src/utils/publications.ts`: orden de publicaciones y nombres de integrantes.
 - `public/images/{team,research,news,logos}/`, `public/documents/`: recursos locales.
 - `.github/workflows/deploy.yml`: compilación, validación y despliegue manual.
 - `CONTENT_STATUS.md`: procedencia y pendientes editoriales.
@@ -45,17 +45,17 @@ Preview sirve `dist/` normalmente en http://localhost:4321/. La consola informa 
 Copiar `template.md` de la colección correspondiente a un nombre descriptivo, reemplazar todos los placeholders y fechas, y cambiar `draft: true` a `false` solo tras verificar los datos. El archivo de plantilla original permanece como borrador. No hay contenido académico ficticio publicado.
 
 - **Integrante**: `name`, `role`, `position`, `interests`; opcionales `email`, `photo`, `links`, `order`. Los roles permitidos están en el esquema. `photo` usa una ruta como `/images/team/nombre.webp`; obtener permiso antes. `links` contiene objetos `label` y `url`, con etiquetas Google Scholar, ORCID, GitHub, LinkedIn o Website.
-- **Publicación**: `title`, `authors` (lista en orden), `venue`, `year`; opcionales `doi` sin prefijo URL, `pdf` y `code` como URLs completas. Se agrupan automáticamente por año descendente.
-- **Proyecto**: `title`, `summary`, `status` (`active` o `completed`), `featured`, listas `funding` y `collaborators`, `url` opcional. `featured: true` lo incluye en Home.
-- **Noticia**: `title`, `summary`, `date` ISO, `category` y cuerpo Markdown. Categorías: Lab news, Conference, Publication, People, Academic activity. El nombre de archivo determina `/news/nombre/`; evitar espacios. Se ordenan por fecha descendente.
+- **Publicación**: `type` (`journal`, `conference`, `preprint`, `presentation` para trabajos presentados sin actas publicadas, o `thesis`), `title`, `authors` (lista en orden, con iniciales: `H. Rozas`), `venue`, `year`; opcionales `month` (solo para ordenar), `volume`, `issue`, `pages`, `doi` sin prefijo URL, `url` si no hay DOI, `pdf` y `code` como URLs completas. Se separan por tipo y se ordenan por fecha descendente; las secciones sin entradas no se muestran. Los integrantes de `people` aparecen en negrita automáticamente. Al publicarse un preprint, cambiar su `type` y sus datos en el mismo archivo.
+- **Proyecto**: `title`, `summary`, `status` (`active` o `completed`), `startYear` y `endYear` opcionales, `featured`, listas `funding` y `collaborators`, `url` opcional. `featured` está reservado; hoy no se muestra en Home.
+- **Noticia**: `title`, `summary`, `date` ISO, `category` y cuerpo Markdown. Categorías: Lab news, Conference, Publication, People, Academic activity. El nombre de archivo determina `/news/nombre/`; evitar espacios. Se ordenan por fecha descendente; Home muestra las cuatro más recientes.
 
 Los cuerpos Markdown se muestran en el detalle de noticias. En personas, publicaciones y proyectos se muestran los campos estructurados. `locale` admite `en` y `es`; hoy las páginas solo muestran inglés. Para incorporar español: añadir `es` a Astro i18n, crear rutas `/es/`, traducir navegación/textos y filtrar por `es`; no se incluye un selector de idioma inactivo.
 
-Para añadir líneas de investigación específicas, reemplazar la sección provisional de Research por una colección adicional cuando exista contenido aprobado. Los cuatro tipos de contenido solicitados ya se administran sin modificar componentes.
+Para añadir líneas de investigación específicas, editar `researchLines` en `src/utils/site.ts`; se muestran en Home y Research. Los cuatro tipos de contenido solicitados ya se administran sin modificar componentes.
 
 ## Diseño y recursos
 
-Modificar colores en `:root` de `src/styles/global.css`; `--font` y `--serif` controlan las tipografías. Se usan fuentes del sistema, sin solicitudes externas. Header muestra el logo PAOL aportado por el usuario en `public/images/logos/Logo_PAOL.jpeg`; Footer conserva la marca tipográfica. Añadir logos aprobados en `public/images/logos/`, reemplazar esa marca y proporcionar texto alternativo y dimensiones. No se descargaron imágenes de terceros. El gráfico de portada es SVG original decorativo, sin dependencia externa.
+Modificar colores en `:root` de `src/styles/global.css`; `--font` controla la tipografía: Source Sans 3 (licencia OFL), servida desde `public/fonts/` sin solicitudes externas. Header muestra el logo PAOL aportado por el usuario en `public/images/logos/Logo_PAOL.jpeg`; Footer conserva la marca tipográfica. Añadir logos aprobados en `public/images/logos/`, reemplazar esa marca y proporcionar texto alternativo y dimensiones. No se descargaron imágenes de terceros. El gráfico de portada es SVG original decorativo, sin dependencia externa.
 
 ## Git y publicación, después de aprobar el resultado local
 

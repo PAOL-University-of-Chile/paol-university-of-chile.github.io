@@ -3,7 +3,18 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import EmptyState from '../components/EmptyState.astro';
-const projects = await getCollection('projects', ({data})=>!data.draft && data.locale === 'en');
+import ResearchLines from '../components/ResearchLines.astro';
+
+const projects = await getCollection('projects', ({ data }) => !data.draft && data.locale === 'en');
+const groups = ([['active', 'Active projects'], ['completed', 'Completed projects']] as const)
+  .map(([status, title]) => ({ title, items: projects.filter(p => p.data.status === status) }))
+  .filter(group => group.items.length > 0);
 ---
-<BaseLayout title="Research"><Hero eyebrow="Ideas into decisions" title="Research at PAOL." description="Predictive analytics and optimization at Universidad de Chile." /><div class="container page-content"><section><h2>Research lines</h2><EmptyState label="Detailed research lines pending confirmation" /></section>{(['active','completed'] as const).map(status=><section><h2>{status === 'active' ? 'Active projects' : 'Completed projects'}</h2>{projects.some(p=>p.data.status===status) ? <div class="grid two">{projects.filter(p=>p.data.status===status).map(project=><ProjectCard project={project}/>)}</div> : <EmptyState label="Project details pending confirmation" />}</section>)}<section><h2>Funding & collaborations</h2><EmptyState label="Funding and institutional partnerships pending confirmation" /></section></div></BaseLayout>
+
+<BaseLayout title="Research" description="Research lines and projects of the Predictive Analytics and Optimization Lab, Universidad de Chile.">
+  <div class="container page">
+    <Hero title="Research" />
+    <section class="page-section split"><h2>Research lines</h2><ResearchLines /></section>
+    {groups.map(group => <section class="page-section split"><h2>{group.title}</h2><ul class="project-list plain-list">{group.items.map(project => <ProjectCard project={project} />)}</ul></section>)}
+  </div>
+</BaseLayout>

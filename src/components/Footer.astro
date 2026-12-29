@@ -1,4 +1,15 @@
 ---
 import { site } from '../utils/site';
 ---
-<footer><div class="container footer-grid"><div><a class="footer-mark" href="/">PAOL<span aria-hidden="true">.</span></a><p>{site.name}<br />{site.institution}</p></div><div><p class="eyebrow">Stay connected</p><a href="/contact/">Contact the lab ↗</a><br /><a href="https://uchile.cl/">Universidad de Chile ↗</a></div></div><div class="container footer-bottom">An academic space for predictive analytics and optimization.<span>English</span></div></footer>
+
+<div class="department-affiliation">
+  <div class="container">
+    <img src="/images/logos/die.png" alt="Departamento de Ingeniería Eléctrica, Universidad de Chile" width="408" height="77" loading="lazy" />
+  </div>
+</div>
+<footer>
+  <div class="container footer-grid">
+    <div><p class="footer-lab-name">{site.name}</p><p>Department of Electrical Engineering<br />{site.institution}</p></div>
+    <div><p><a href="mailto:paopt.lab@gmail.com">paopt.lab@gmail.com</a><br /><a href="tel:+56229784207">+56 2 2978 4207</a><br />Av. Tupper 2007, Santiago, Chile</p></div>
+  </div>
+</footer>

@@ -1,0 +1,6 @@
+---
+import { researchLines } from '../utils/site';
+---
+<ul class="research-lines plain-list">
+  {researchLines.map(line => <li><h3>{line.title}</h3><p>{line.text}</p></li>)}
+</ul>

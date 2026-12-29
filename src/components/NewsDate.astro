@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { item: CollectionEntry<'news'>; }
+const { date, datePrecision } = Astro.props.item.data;
+const month = datePrecision === 'month';
+---
+<time datetime={date.toISOString().slice(0, month ? 7 : 10)}>{date.toLocaleDateString('en-GB', { ...(month ? {} : { day: 'numeric' }), month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>

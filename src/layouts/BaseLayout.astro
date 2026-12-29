@@ -5,4 +5,4 @@ import SEO from '../components/SEO.astro';
 import '../styles/global.css';
 interface Props { title: string; description?: string; }
 ---
-<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SEO {...Astro.props} /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /></head><body><a class="skip-link" href="#main">Skip to content</a><Header /><main id="main"><slot /></main><Footer /></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><SEO {...Astro.props} /><link rel="icon" href="/favicon.ico" sizes="32x32" /><link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin /></head><body><a class="skip-link" href="#main">Skip to content</a><Header /><main id="main"><slot /></main><Footer /></body></html>

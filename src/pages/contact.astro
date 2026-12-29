@@ -2,4 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 ---
-<BaseLayout title="Contact"><Hero eyebrow="Connect with PAOL" title="Let’s start a conversation." description="Find the laboratory and its institutional home." /><div class="container page-content grid two"><section><h2>Predictive Analytics and Optimization Lab</h2><p>Universidad de Chile<br />Santiago, Chile</p><p class="editorial-note">Lab email, department, street address and office location are pending confirmation.</p></section><section><h2>Institutional links</h2><p><a class="text-link" href="https://uchile.cl/">Universidad de Chile ↗</a></p><p><a class="text-link" href="https://sites.google.com/view/paolaboratory/">Previous lab website ↗</a></p></section></div></BaseLayout>
+
+<BaseLayout title="Contact">
+  <div class="container page">
+  <Hero title="Contact" />
+  <div class="contact-grid">
+    <section>
+      <dl class="contact-details">
+        <div><dt>Email</dt><dd><a href="mailto:paopt.lab@gmail.com">paopt.lab@gmail.com</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:+56229784207">+56 2 2978 4207</a></dd></div>
+        <div><dt>Address</dt><dd>Department of Electrical Engineering, Universidad de Chile<br />Av. Tupper 2007, 8370451 Santiago, Región Metropolitana, Chile</dd></div>
+      </dl>
+    </section>
+    <section>
+      <iframe class="contact-map" title="Map of Av. Tupper 2007, Santiago" src="https://www.google.com/maps?q=Av.+Tupper+2007,+Santiago,+Chile&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p><a href="https://www.google.com/maps/search/?api=1&query=Av.+Tupper+2007,+Santiago,+Chile">Open in Google Maps <span aria-hidden="true">↗</span></a></p>
+    </section>
+  </div>
+  </div>
+</BaseLayout>

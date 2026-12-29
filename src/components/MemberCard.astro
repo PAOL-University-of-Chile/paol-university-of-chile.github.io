@@ -1,19 +1,33 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import SocialLinks from './SocialLinks.astro';
-interface Props { member: CollectionEntry<'people'>; }
-const { data: p } = Astro.props.member;
+interface Props { member: CollectionEntry<'people'>; horizontal?: boolean; }
+const { member, horizontal = false } = Astro.props;
+const p = member.data;
 ---
-<article class="member-card">
-  {p.photo && <img src={p.photo} alt={`Portrait of ${p.name}`} width="480" height="480" loading="lazy" />}
-  <h3>{p.name}</h3>
-  <p>{p.programUrl ? <a href={p.programUrl}>{p.position}</a> : p.position}</p>
-  {p.education.length > 0 && <ul class="member-education">{p.education.map(degree => <li>{degree}</li>)}</ul>}
-  {p.interests.length > 0 && <p>{p.interests.join(' · ')}</p>}
-  {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
-  <SocialLinks links={p.links} />
+<article class:list={['member-card', { horizontal }]}>
+  {p.photo && <img src={p.photo} alt={`Portrait of ${p.name}`} width="480" height="480" loading={horizontal ? 'eager' : 'lazy'} />}
+  <div class="member-text">
+    <h3>{p.name}</h3>
+    <p>{p.programUrl ? <a href={p.programUrl}>{p.position}</a> : p.position}</p>
+    {p.education.length > 0 && <ul class="member-education">{p.education.map(degree => <li>{degree}</li>)}</ul>}
+    {p.interests.length > 0 && <p>{p.interests.join(' · ')}</p>}
+    {p.email && <p><a href={`mailto:${p.email}`}>{p.email}</a></p>}
+    <SocialLinks links={p.links} name={p.name} />
+  </div>
 </article>
+
 <style>
-  .member-education { padding-left: 1.2rem; font-size: .85rem; color: var(--muted); }
-  .member-education li + li { margin-top: .5rem; }
+  .member-card { font-size: 1rem; }
+  .member-text > :global(* + *) { margin-top: 6px; }
+  .member-education { padding-left: 1.1rem; color: var(--muted); }
+  img { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 18px; object-fit: cover; }
+  .horizontal { display: grid; grid-template-columns: 240px minmax(0, var(--measure)); align-items: center; gap: 24px 40px; font-size: 1.0625rem; }
+  .horizontal img { margin-bottom: 0; }
+  .horizontal h3 { font-size: 1.375rem; }
+  .horizontal .member-text > :global(* + *) { margin-top: 10px; }
+  @media (max-width: 640px) {
+    .horizontal { grid-template-columns: 1fr; }
+    .horizontal img { width: 200px; }
+  }
 </style>
