@@ -1,7 +1,8 @@
 # PAOL project conventions
 
 - Work only in this workspace. Never change other repositories or global Git/Node settings.
-- Never push, publish, or change GitHub settings without explicit user approval. The deployment workflow is manual deliberately.
+- Before adding or changing content (news, publications, projects, people), read `docs/CONTENT_GUIDE.md` and follow it.
+- Never push, publish, or change GitHub settings without explicit user approval. The deployment workflow is manual deliberately. Exception: a request to add or update content includes approval to push a new branch and open a pull request for it. Never push to `main`, merge, or run the deployment workflow on that basis.
 - Generate static HTML with Astro and strict TypeScript. No React, databases, paid hosting, or UI frameworks.
 - Use `src/content.config.ts` schemas and Markdown collections for people, publications, projects and news. Filter by `!draft` and the displayed locale everywhere, including dynamic routes.
 - Never invent people, publications, dates, identifiers, funding, affiliations or contact details. Record sources and approval in CONTENT_STATUS.md. Templates must remain drafts until verified.

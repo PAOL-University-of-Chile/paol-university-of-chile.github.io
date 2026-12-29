@@ -42,6 +42,8 @@ Preview sirve `dist/` normalmente en http://localhost:4321/. La consola informa 
 
 ## Editar contenido
 
+Los criterios editoriales y el flujo para agregar contenido, también para agentes, están en `docs/CONTENT_GUIDE.md`.
+
 Copiar `template.md` de la colección correspondiente a un nombre descriptivo, reemplazar todos los placeholders y fechas, y cambiar `draft: true` a `false` solo tras verificar los datos. El archivo de plantilla original permanece como borrador. No hay contenido académico ficticio publicado.
 
 - **Integrante**: `name`, `role`, `position`, `interests`; opcionales `email`, `photo`, `links`, `order`. Los roles permitidos están en el esquema. `photo` usa una ruta como `/images/team/nombre.webp`; obtener permiso antes. `links` contiene objetos `label` y `url`, con etiquetas Google Scholar, ORCID, GitHub, LinkedIn o Website.
