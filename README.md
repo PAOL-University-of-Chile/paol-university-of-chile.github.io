@@ -55,7 +55,7 @@ Para añadir líneas de investigación específicas, reemplazar la sección prov
 
 ## Diseño y recursos
 
-Modificar colores en `:root` de `src/styles/global.css`; `--font` y `--serif` controlan las tipografías. Se usan fuentes del sistema, sin solicitudes externas. Header y Footer contienen la marca tipográfica provisional. Añadir logos aprobados en `public/images/logos/`, reemplazar esa marca y proporcionar texto alternativo y dimensiones. No se descargaron imágenes de terceros. El gráfico de portada es SVG original decorativo, sin dependencia externa.
+Modificar colores en `:root` de `src/styles/global.css`; `--font` y `--serif` controlan las tipografías. Se usan fuentes del sistema, sin solicitudes externas. Header muestra el logo PAOL aportado por el usuario en `public/images/logos/Logo_PAOL.jpeg`; Footer conserva la marca tipográfica. Añadir logos aprobados en `public/images/logos/`, reemplazar esa marca y proporcionar texto alternativo y dimensiones. No se descargaron imágenes de terceros. El gráfico de portada es SVG original decorativo, sin dependencia externa.
 
 ## Git y publicación, después de aprobar el resultado local
 

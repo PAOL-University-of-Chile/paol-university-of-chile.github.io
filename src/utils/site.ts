@@ -9,4 +9,4 @@ export const navigation = [
   ['Home', '/'], ['People', '/people/'], ['Research', '/research/'],
   ['Publications', '/publications/'], ['News', '/news/'], ['Contact', '/contact/'],
 ] as const;
-export const roles = ['Principal Investigator', 'Researchers', 'PhD Students', 'MSc Students', 'Undergraduate Students', 'Alumni'] as const;
+export const roles = ['Principal Investigator', 'Researchers', 'PhD Students', 'MSc Students', 'BSc Members', 'Undergraduate Students', 'Alumni'] as const;

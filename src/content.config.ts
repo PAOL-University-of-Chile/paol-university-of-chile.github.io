@@ -4,8 +4,8 @@ import { glob } from 'astro/loaders';
 const common = { locale: z.enum(['en', 'es']).default('en'), draft: z.boolean().default(false) };
 const links = z.object({ label: z.enum(['Google Scholar', 'ORCID', 'GitHub', 'LinkedIn', 'Website']), url: z.url() });
 const people = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/people' }), schema: z.object({
-  ...common, name: z.string(), role: z.enum(['Principal Investigator', 'Researchers', 'PhD Students', 'MSc Students', 'Undergraduate Students', 'Alumni']),
-  position: z.string(), interests: z.array(z.string()), email: z.email().optional(), photo: z.string().startsWith('/images/').optional(), links: z.array(links).default([]), order: z.number().default(0),
+  ...common, name: z.string(), role: z.enum(['Principal Investigator', 'Researchers', 'PhD Students', 'MSc Students', 'BSc Members', 'Undergraduate Students', 'Alumni']),
+  position: z.string(), programUrl: z.url().optional(), interests: z.array(z.string()), education: z.array(z.string()).default([]), email: z.email().optional(), photo: z.string().startsWith('/images/').optional(), links: z.array(links).default([]), order: z.number().default(0),
 }) });
 const publications = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/publications' }), schema: z.object({
   ...common, title: z.string(), authors: z.array(z.string()).min(1), venue: z.string(), year: z.number().int().min(1900), doi: z.string().regex(/^10\.\d{4,9}\/\S+$/).optional(), pdf: z.url().optional(), code: z.url().optional(),

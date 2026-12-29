@@ -4,4 +4,16 @@ import SocialLinks from './SocialLinks.astro';
 interface Props { member: CollectionEntry<'people'>; }
 const { data: p } = Astro.props.member;
 ---
-<article class="member-card">{p.photo ? <img src={p.photo} alt={`Portrait of ${p.name}`} width="480" height="480" loading="lazy" /> : <div class="portrait-placeholder">Portrait pending</div>}<h3>{p.name}</h3><p>{p.position}</p><p>{p.interests.join(' · ')}</p>{p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}<SocialLinks links={p.links} /></article>
+<article class="member-card">
+  {p.photo && <img src={p.photo} alt={`Portrait of ${p.name}`} width="480" height="480" loading="lazy" />}
+  <h3>{p.name}</h3>
+  <p>{p.programUrl ? <a href={p.programUrl}>{p.position}</a> : p.position}</p>
+  {p.education.length > 0 && <ul class="member-education">{p.education.map(degree => <li>{degree}</li>)}</ul>}
+  {p.interests.length > 0 && <p>{p.interests.join(' · ')}</p>}
+  {p.email && <a href={`mailto:${p.email}`}>{p.email}</a>}
+  <SocialLinks links={p.links} />
+</article>
+<style>
+  .member-education { padding-left: 1.2rem; font-size: .85rem; color: var(--muted); }
+  .member-education li + li { margin-top: .5rem; }
+</style>
