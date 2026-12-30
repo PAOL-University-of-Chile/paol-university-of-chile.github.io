@@ -16,7 +16,8 @@
     --font: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
     --width: 1120px; --measure: 720px;
   }
-  body { font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); }
+  body { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; font-family: var(--font); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--paper); }
+  main { flex: 1 0 auto; }
   h1, h2, h3, h4 { font-weight: 600; line-height: 1.3; text-wrap: balance; }
   h1 { font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.015em; color: var(--navy); }
   h2 { font-size: 1.5rem; color: var(--navy); }
